@@ -1,0 +1,99 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Capture New enquiry / Lead</h2>
+        <a href="/leads" class="btn btn-outline">Back to List</a>
+    </div>
+    <form action="/leads/add" method="POST">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <!-- Basic Details -->
+            <div class="form-group">
+                <label>Lead Number</label>
+                <input type="text" name="lead_no" value="<%= lead_no %>" readonly class="form-control" style="background: #eee; width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Select Customer</label>
+                <select name="customer_id" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">-- Select Customer --</option>
+                    <% customers.forEach(cust => { %>
+                        <option value="<%= cust.id %>" <%= selected_customer_id == cust.id ? 'selected' : '' %>>
+                            <%= cust.first_name %> <%= cust.last_name %> (<%= cust.customer_code %>)
+                        </option>
+                    <% }) %>
+                </select>
+                <a href="/customers/add" style="font-size: 0.8rem; color: var(--secondary-color);">+ Add New Customer</a>
+            </div>
+            <div class="form-group">
+                <label>Lead Source</label>
+                <select name="source" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="Walk-in">Walk-in</option>
+                    <option value="Phone">Phone</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Reference">Reference</option>
+                    <option value="Online">Online</option>
+                    <option value="Email">Email</option>
+                </select>
+            </div>
+
+            <!-- Requirement -->
+            <div class="form-section" style="grid-column: span 3; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-top: 10px;">
+                <h3 style="color: var(--primary-color); font-size: 1rem;">Travel Requirements</h3>
+            </div>
+            <div class="form-group">
+                <label>Service Type</label>
+                <select name="lead_type" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="Air">Air Ticket</option>
+                    <option value="Tour">Tour Package</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Visa">Visa</option>
+                    <option value="Cab">Rent a Cab</option>
+                    <option value="Railway">Railway</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Destination</label>
+                <input type="text" name="destination" placeholder="e.g. Dubai, Kerala" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Approx Travel Date</label>
+                <input type="date" name="travel_date_from" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+
+            <div class="form-group">
+                <label>Adults</label>
+                <input type="number" name="no_of_adults" value="1" min="1" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Children</label>
+                <input type="number" name="no_of_children" value="0" min="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Budget (Approx)</label>
+                <input type="number" name="budget" value="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+
+            <!-- Follow-up -->
+            <div class="form-section" style="grid-column: span 3; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-top: 10px;">
+                <h3 style="color: var(--primary-color); font-size: 1rem;">Initial Follow-up</h3>
+            </div>
+            <div class="form-group">
+                <label>Follow-up Date</label>
+                <input type="date" name="next_followup_date" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Follow-up Time</label>
+                <input type="time" name="next_followup_time" value="10:00" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+
+            <div class="form-group" style="grid-column: span 3;">
+                <label>Notes / Special Requests</label>
+                <textarea name="remarks" rows="3" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;"></textarea>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right; border-top: 1px solid var(--border-color); padding-top: 20px;">
+            <button type="submit" class="btn btn-success" style="padding: 12px 30px;">
+                <i class="fas fa-save"></i> Save & Schedule Follow-up
+            </button>
+        </div>
+    </form>
+</div>

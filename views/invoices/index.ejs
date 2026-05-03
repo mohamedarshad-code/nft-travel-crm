@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Invoice Register</h2>
+        <a href="/invoices/add" class="btn btn-success"><i class="fas fa-plus"></i> New Invoice</a>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Inv #</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (invoices && invoices.length > 0) { %>
+                    <% invoices.forEach(i => { %>
+                        <tr>
+                            <td><strong><%= i.invoice_no %></strong></td>
+                            <td><%= new Date(i.invoice_date).toLocaleDateString('en-GB') %></td>
+                            <td><%= i.first_name %> <%= i.last_name %></td>
+                            <td>₹<%= i.total.toLocaleString('en-IN') %></td>
+                            <td>₹<%= i.balance_due.toLocaleString('en-IN') %></td>
+                            <td><span class="badge badge-info"><%= i.status %></span></td>
+                            <td>
+                                <a href="/invoices/print/<%= i.id %>" target="_blank" title="Print PDF"><i class="fas fa-file-pdf" style="color: var(--danger-color);"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #999;">No invoices found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

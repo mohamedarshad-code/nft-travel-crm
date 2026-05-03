@@ -1,0 +1,36 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Tour Package Register</h2>
+        <a href="/tours/add-master" class="btn btn-success"><i class="fas fa-plus"></i> New Tour Master</a>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tour Code</th>
+                    <th>Tour Name</th>
+                    <th>Destination</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (tours && tours.length > 0) { %>
+                    <% tours.forEach(t => { %>
+                        <tr>
+                            <td><strong><%= t.tour_code %></strong></td>
+                            <td><%= t.tour_name %></td>
+                            <td><%= t.destination %></td>
+                            <td><%= t.duration_days %>D / <%= t.duration_nights %>N</td>
+                            <td><a href="#"><i class="fas fa-edit"></i></a></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #999;">No tour masters found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

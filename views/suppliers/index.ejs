@@ -1,0 +1,54 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Supplier Master</h2>
+        <div class="card-actions" style="display: flex; gap: 10px;">
+            <form action="/suppliers" method="GET" style="display: flex; gap: 5px;">
+                <input type="text" name="search" value="<%= search %>" placeholder="Search suppliers..." class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                <select name="type" class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">All Types</option>
+                    <option value="Airline" <%= type === 'Airline' ? 'selected' : '' %>>Airline</option>
+                    <option value="Hotel" <%= type === 'Hotel' ? 'selected' : '' %>>Hotel</option>
+                    <option value="Tour Operator" <%= type === 'Tour Operator' ? 'selected' : '' %>>Tour Operator</option>
+                    <option value="Transport" <%= type === 'Transport' ? 'selected' : '' %>>Transport</option>
+                </select>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+            </form>
+            <a href="/suppliers/add" class="btn btn-success"><i class="fas fa-plus"></i> Add Supplier</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Supplier Name</th>
+                    <th>Type</th>
+                    <th>Contact Person</th>
+                    <th>Mobile</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (suppliers.length > 0) { %>
+                    <% suppliers.forEach(sup => { %>
+                        <tr>
+                            <td><strong><%= sup.supplier_code || 'N/A' %></strong></td>
+                            <td><%= sup.name %></td>
+                            <td><span class="badge badge-info"><%= sup.type %></span></td>
+                            <td><%= sup.contact_person %></td>
+                            <td><%= sup.mobile %></td>
+                            <td>
+                                <a href="/suppliers/edit/<%= sup.id %>" title="Edit" style="color: var(--warning-color);"><i class="fas fa-edit"></i></a>
+                                <a href="/suppliers/delete/<%= sup.id %>" title="Delete" style="color: var(--danger-color); margin-left: 10px;" onclick="return confirm('Delete this supplier?')"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #999;">No suppliers found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

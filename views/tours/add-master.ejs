@@ -1,0 +1,48 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Add Tour Master</h2>
+        <a href="/tours" class="btn btn-outline">Back to List</a>
+    </div>
+    <form action="/tours/add-master" method="POST">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+            <div class="form-group">
+                <label>Tour Code</label>
+                <input type="text" name="tour_code" placeholder="e.g. DXB-001" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Tour Name</label>
+                <input type="text" name="tour_name" placeholder="e.g. Dubai Luxury Tour" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Tour Type</label>
+                <select name="tour_type" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="Customized">Customized</option>
+                    <option value="Fixed Departure">Fixed Departure</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Destination</label>
+                <input type="text" name="destination" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Duration (Days)</label>
+                <input type="number" name="duration_days" value="1" min="1" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Duration (Nights)</label>
+                <input type="number" name="duration_nights" value="0" min="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Inclusions</label>
+                <textarea name="inclusions" rows="3" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;"></textarea>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Exclusions</label>
+                <textarea name="exclusions" rows="3" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;"></textarea>
+            </div>
+        </div>
+        <div style="margin-top: 20px; text-align: right;">
+            <button type="submit" class="btn btn-success">Save Tour Master</button>
+        </div>
+    </form>
+</div>

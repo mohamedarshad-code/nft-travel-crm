@@ -1,0 +1,79 @@
+<div class="card">
+    <div class="card-header">
+        <h2>New Air Ticket Booking</h2>
+        <a href="/ticketing" class="btn btn-outline">Back to Register</a>
+    </div>
+    <form action="/ticketing/add" method="POST">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="form-group">
+                <label>Booking Number</label>
+                <input type="text" name="booking_no" value="AIR-<%= Date.now() %>" readonly class="form-control" style="background: #eee; width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Select Customer</label>
+                <select name="customer_id" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">-- Select Customer --</option>
+                    <% customers.forEach(c => { %>
+                        <option value="<%= c.id %>"><%= c.first_name %> <%= c.last_name %> (<%= c.customer_code %>)</option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Booking Date</label>
+                <input type="date" name="booking_date" value="<%= new Date().toISOString().split('T')[0] %>" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Airline</label>
+                <input type="text" name="airline" placeholder="e.g. Emirates, IndiGo" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>PNR Number</label>
+                <input type="text" name="pnr_no" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-family: monospace;">
+            </div>
+            <div class="form-group">
+                <label>Sector / Route</label>
+                <input type="text" name="sector" placeholder="e.g. COK-DXB" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Travel Date</label>
+                <input type="date" name="travel_date" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select name="class" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="Economy">Economy</option>
+                    <option value="Premium Economy">Premium Economy</option>
+                    <option value="Business">Business</option>
+                    <option value="First">First</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pax Count</label>
+                <input type="number" name="no_pax" value="1" min="1" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            
+            <div class="form-section" style="grid-column: span 3; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-top: 20px;">
+                <h3 style="color: var(--primary-color);">Fare Details</h3>
+            </div>
+            <div class="form-group">
+                <label>Basic Fare</label>
+                <input type="number" name="basic_fare" value="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Tax</label>
+                <input type="number" name="tax" value="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Markup / Fee</label>
+                <input type="number" name="markup" value="0" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group" style="grid-column: span 3; text-align: right;">
+                <label style="font-size: 1.2rem; font-weight: bold;">Grand Total</label>
+                <input type="number" name="total_sell" value="0" class="form-control" style="width: 200px; display: inline-block; padding: 10px; font-size: 1.2rem; font-weight: bold; border: 2px solid var(--primary-color); border-radius: 5px; margin-left: 20px;">
+            </div>
+        </div>
+        <div style="margin-top: 30px; text-align: right;">
+            <button type="submit" class="btn btn-success" style="padding: 12px 40px;">Save Ticket Booking</button>
+        </div>
+    </form>
+</div>

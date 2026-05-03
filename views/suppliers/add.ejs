@@ -1,0 +1,75 @@
+<div class="card">
+    <div class="card-header">
+        <h2><%= supplier ? 'Edit' : 'Add' %> Supplier</h2>
+        <a href="/suppliers" class="btn btn-outline">Back to List</a>
+    </div>
+    <form action="<%= supplier ? '/suppliers/edit/' + supplier.id : '/suppliers/add' %>" method="POST">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="form-group">
+                <label>Supplier Code</label>
+                <input type="text" name="supplier_code" value="<%= supplier?.supplier_code || '' %>" placeholder="e.g. SUP-001" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" name="name" value="<%= supplier?.name || '' %>" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Supplier Type</label>
+                <select name="type" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="Airline" <%= supplier?.type === 'Airline' ? 'selected' : '' %>>Airline</option>
+                    <option value="Hotel" <%= supplier?.type === 'Hotel' ? 'selected' : '' %>>Hotel</option>
+                    <option value="Tour Operator" <%= supplier?.type === 'Tour Operator' ? 'selected' : '' %>>Tour Operator</option>
+                    <option value="Transport" <%= supplier?.type === 'Transport' ? 'selected' : '' %>>Transport</option>
+                    <option value="Visa Agent" <%= supplier?.type === 'Visa Agent' ? 'selected' : '' %>>Visa Agent</option>
+                    <option value="Misc" <%= supplier?.type === 'Misc' ? 'selected' : '' %>>Misc</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Person</label>
+                <input type="text" name="contact_person" value="<%= supplier?.contact_person || '' %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" name="mobile" value="<%= supplier?.mobile || '' %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" value="<%= supplier?.email || '' %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+
+            <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" name="gst_no" value="<%= supplier?.gst_no || '' %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Credit Limit</label>
+                <input type="number" name="credit_limit" value="<%= supplier?.credit_limit || 0 %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Credit Days</label>
+                <input type="number" name="credit_days" value="<%= supplier?.credit_days || 0 %>" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+
+            <div class="form-group" style="grid-column: span 3;">
+                <label>Bank Details (Bank, A/c No, IFSC)</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <input type="text" name="bank_name" value="<%= supplier?.bank_name || '' %>" placeholder="Bank Name" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <input type="text" name="account_no" value="<%= supplier?.account_no || '' %>" placeholder="Account Number" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <input type="text" name="ifsc" value="<%= supplier?.ifsc || '' %>" placeholder="IFSC Code" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                </div>
+            </div>
+
+            <div class="form-group" style="grid-column: span 3;">
+                <label>Notes</label>
+                <textarea name="notes" rows="3" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;"><%= supplier?.notes || '' %></textarea>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right;">
+            <button type="submit" class="btn btn-success" style="padding: 12px 30px;">
+                <i class="fas fa-save"></i> Save Supplier
+            </button>
+        </div>
+    </form>
+</div>

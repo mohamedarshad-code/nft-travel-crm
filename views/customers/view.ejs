@@ -1,0 +1,124 @@
+<div class="profile-header" style="display: flex; gap: 30px; margin-bottom: 30px;">
+    <div class="card" style="flex: 1; text-align: center; padding: 30px;">
+        <div class="avatar" style="width: 100px; height: 100px; background: var(--accent-color); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 3rem;">
+            <i class="fas fa-user"></i>
+        </div>
+        <h1 style="color: var(--primary-color);"><%= customer.salutation %> <%= customer.first_name %> <%= customer.last_name %></h1>
+        <p style="color: #666; font-weight: 600; margin-bottom: 20px;"><%= customer.customer_code %></p>
+        <span class="badge badge-info" style="font-size: 1rem;"><%= customer.customer_type %></span>
+        
+        <div style="margin-top: 30px; display: flex; justify-content: center; gap: 10px;">
+            <a href="/customers/edit/<%= customer.id %>" class="btn btn-warning"><i class="fas fa-edit"></i> Edit Profile</a>
+            <a href="/customers/delete/<%= customer.id %>" class="btn btn-danger" onclick="return confirm('Delete this customer?')"><i class="fas fa-trash"></i></a>
+        </div>
+    </div>
+
+    <div class="card" style="flex: 2;">
+        <div class="card-header">
+            <h2>Contact Information</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <label style="color: #999; font-size: 0.8rem; text-transform: uppercase;">Mobile</label>
+                <div style="font-size: 1.1rem; font-weight: 500;"><i class="fas fa-phone"></i> <%= customer.mobile %></div>
+            </div>
+            <div>
+                <label style="color: #999; font-size: 0.8rem; text-transform: uppercase;">WhatsApp</label>
+                <div style="font-size: 1.1rem; font-weight: 500; color: var(--success-color);"><i class="fab fa-whatsapp"></i> <%= customer.whatsapp || 'N/A' %></div>
+            </div>
+            <div>
+                <label style="color: #999; font-size: 0.8rem; text-transform: uppercase;">Email</label>
+                <div style="font-size: 1.1rem; font-weight: 500;"><i class="fas fa-envelope"></i> <%= customer.email || 'N/A' %></div>
+            </div>
+            <div>
+                <label style="color: #999; font-size: 0.8rem; text-transform: uppercase;">Location</label>
+                <div style="font-size: 1.1rem; font-weight: 500;"><i class="fas fa-map-marker-alt"></i> <%= customer.city %>, <%= customer.state %></div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <label style="color: #999; font-size: 0.8rem; text-transform: uppercase;">Address</label>
+            <p><%= customer.address || 'N/A' %></p>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <h2>Travel Documents</h2>
+        </div>
+        <table style="width: 100%;">
+            <tr>
+                <td style="color: #666;">Passport No.</td>
+                <td style="font-weight: 600;"><%= customer.passport_no || 'Not Set' %></td>
+            </tr>
+            <tr>
+                <td style="color: #666;">Passport Expiry</td>
+                <td style="font-weight: 600;">
+                    <% if (customer.passport_expiry) { %>
+                        <%= new Date(customer.passport_expiry).toLocaleDateString('en-GB') %>
+                        <% 
+                            const daysLeft = Math.ceil((new Date(customer.passport_expiry) - new Date()) / (1000 * 60 * 60 * 24));
+                            if (daysLeft < 90) { 
+                        %>
+                            <span class="badge badge-danger" style="font-size: 0.7rem;">Expiring in <%= daysLeft %> days</span>
+                        <% } %>
+                    <% } else { %>
+                        N/A
+                    <% } %>
+                </td>
+            </tr>
+            <tr>
+                <td style="color: #666;">PAN No.</td>
+                <td style="font-weight: 600;"><%= customer.pan_no || 'N/A' %></td>
+            </tr>
+            <tr>
+                <td style="color: #666;">GST No.</td>
+                <td style="font-weight: 600;"><%= customer.gst_no || 'N/A' %></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Family & Contacts</h2>
+            <button class="btn btn-sm btn-primary" onclick="alert('Add contact feature coming soon')"><i class="fas fa-plus"></i></button>
+        </div>
+        <% if (contacts.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Relation</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% contacts.forEach(contact => { %>
+                        <tr>
+                            <td><%= contact.name %></td>
+                            <td><%= contact.relation %></td>
+                            <td><%= contact.mobile %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p style="color: #999; text-align: center; padding: 20px;">No additional contacts added.</p>
+        <% } %>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-header">
+        <h2>Recent Bookings</h2>
+    </div>
+    <div style="text-align: center; padding: 40px; color: #999;">
+        <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: 10px;"></i>
+        <p>No active bookings found for this customer.</p>
+        <div style="margin-top: 20px;">
+            <a href="/leads/add?customer_id=<%= customer.id %>" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Lead</a>
+        </div>
+    </div>
+</div>

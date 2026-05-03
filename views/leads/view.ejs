@@ -1,0 +1,120 @@
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+    <!-- Lead Summary -->
+    <div class="sidebar-info">
+        <div class="card">
+            <div class="card-header">
+                <h2>Lead Details</h2>
+                <span class="badge badge-<%= lead.status.toLowerCase().replace(' ', '-') %>"><%= lead.status %></span>
+            </div>
+            <div class="info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="info-item">
+                    <label style="color: #999; font-size: 0.75rem; text-transform: uppercase;">Lead #</label>
+                    <div style="font-weight: 600;"><%= lead.lead_no %></div>
+                </div>
+                <div class="info-item">
+                    <label style="color: #999; font-size: 0.75rem; text-transform: uppercase;">Customer</label>
+                    <div style="font-weight: 600;">
+                        <a href="/customers/view/<%= lead.customer_id %>"><%= lead.first_name %> <%= lead.last_name %></a>
+                    </div>
+                    <div style="font-size: 0.85rem;"><i class="fas fa-phone"></i> <%= lead.mobile %></div>
+                </div>
+                <div class="info-item">
+                    <label style="color: #999; font-size: 0.75rem; text-transform: uppercase;">Destination</label>
+                    <div style="font-weight: 600;"><%= lead.destination %></div>
+                </div>
+                <div class="info-item">
+                    <label style="color: #999; font-size: 0.75rem; text-transform: uppercase;">Requirement</label>
+                    <div style="font-weight: 600;"><%= lead.lead_type %> Package</div>
+                    <div style="font-size: 0.85rem;">Pax: <%= lead.no_of_adults %>A + <%= lead.no_of_children %>C</div>
+                </div>
+                <div class="info-item">
+                    <label style="color: #999; font-size: 0.75rem; text-transform: uppercase;">Budget</label>
+                    <div style="font-weight: 600; color: var(--primary-color);">₹<%= lead.budget.toLocaleString('en-IN') %></div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                <a href="/quotations/add?lead_id=<%= lead.id %>" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-file-invoice"></i> Create Quotation
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline & Follow-ups -->
+    <div class="main-timeline">
+        <!-- Add Follow-up Form -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <h2>Add Follow-up / Update Status</h2>
+            </div>
+            <form action="/leads/followup/<%= lead.id %>" method="POST">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Next Date</label>
+                        <input type="date" name="followup_date" required class="form-control" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Next Time</label>
+                        <input type="time" name="followup_time" value="10:00" class="form-control" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Update Status</label>
+                        <select name="status" class="form-control" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                            <option value="New" <%= lead.status === 'New' ? 'selected' : '' %>>New</option>
+                            <option value="Follow-Up" <%= lead.status === 'Follow-Up' ? 'selected' : '' %>>Follow-Up</option>
+                            <option value="Quoted" <%= lead.status === 'Quoted' ? 'selected' : '' %>>Quoted</option>
+                            <option value="Booked" <%= lead.status === 'Booked' ? 'selected' : '' %>>Booked</option>
+                            <option value="Lost" <%= lead.status === 'Lost' ? 'selected' : '' %>>Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 3;">
+                        <label>Follow-up Notes</label>
+                        <textarea name="notes" placeholder="What happened in the last call/meeting?" required rows="2" class="form-control" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;"></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button type="submit" class="btn btn-success">Save Follow-up</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Follow-up History -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Interaction History</h2>
+            </div>
+            <div class="timeline" style="position: relative; padding-left: 30px;">
+                <div style="position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--accent-color);"></div>
+                
+                <% if (followups.length > 0) { %>
+                    <% followups.forEach(f => { %>
+                        <div class="timeline-item" style="position: relative; margin-bottom: 25px;">
+                            <div style="position: absolute; left: -25px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary-color); border: 3px solid #fff; box-shadow: 0 0 0 3px var(--accent-color);"></div>
+                            <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">
+                                <i class="far fa-calendar-alt"></i> <%= new Date(f.followup_date).toLocaleDateString('en-GB') %> 
+                                <i class="far fa-clock" style="margin-left: 10px;"></i> <%= f.followup_time %>
+                                <% if (f.done) { %>
+                                    <span class="badge badge-success" style="margin-left: 10px; font-size: 0.65rem;">Completed</span>
+                                <% } %>
+                            </div>
+                            <div class="timeline-content" style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                                <%= f.notes %>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p style="color: #999; padding: 20px;">No interaction history yet.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge-new { background-color: #e3f2fd; color: #1976d2; }
+    .badge-follow-up { background-color: #fff3e0; color: #f57c00; }
+    .badge-quoted { background-color: #f3e5f5; color: #7b1fa2; }
+    .badge-booked { background-color: #e8f5e9; color: #388e3c; }
+    .badge-lost { background-color: #ffebee; color: #c62828; }
+</style>

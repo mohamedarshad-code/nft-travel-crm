@@ -1,0 +1,74 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Leads & Enquiries</h2>
+        <div class="card-actions" style="display: flex; gap: 10px;">
+            <form action="/leads" method="GET" style="display: flex; gap: 5px;">
+                <input type="text" name="search" value="<%= search %>" placeholder="Lead #, Name, Destination..." class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                <select name="status" class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">All Status</option>
+                    <option value="New" <%= status === 'New' ? 'selected' : '' %>>New</option>
+                    <option value="Follow-Up" <%= status === 'Follow-Up' ? 'selected' : '' %>>Follow-Up</option>
+                    <option value="Quoted" <%= status === 'Quoted' ? 'selected' : '' %>>Quoted</option>
+                    <option value="Booked" <%= status === 'Booked' ? 'selected' : '' %>>Booked</option>
+                    <option value="Lost" <%= status === 'Lost' ? 'selected' : '' %>>Lost</option>
+                </select>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+            </form>
+            <a href="/leads/add" class="btn btn-success"><i class="fas fa-plus"></i> New Lead</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Lead #</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Destination</th>
+                    <th>Travel Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (leads.length > 0) { %>
+                    <% leads.forEach(lead => { %>
+                        <tr>
+                            <td><strong><%= lead.lead_no %></strong></td>
+                            <td>
+                                <%= lead.first_name %> <%= lead.last_name %>
+                                <div style="font-size: 0.75rem; color: #666;"><%= lead.customer_code %></div>
+                            </td>
+                            <td><%= lead.lead_type %></td>
+                            <td><%= lead.destination %></td>
+                            <td>
+                                <%= lead.travel_date_from ? new Date(lead.travel_date_from).toLocaleDateString('en-GB') : 'N/A' %>
+                            </td>
+                            <td>
+                                <span class="badge badge-<%= lead.status.toLowerCase().replace(' ', '-') %>">
+                                    <%= lead.status %>
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/leads/view/<%= lead.id %>" title="View Details"><i class="fas fa-eye"></i></a>
+                                <a href="/quotations/add?lead_id=<%= lead.id %>" title="Create Quotation" style="margin-left: 10px; color: var(--success-color);"><i class="fas fa-file-invoice"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #999;">No leads found. Capture more enquiries to see them here!</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .badge-new { background-color: #e3f2fd; color: #1976d2; }
+    .badge-follow-up { background-color: #fff3e0; color: #f57c00; }
+    .badge-quoted { background-color: #f3e5f5; color: #7b1fa2; }
+    .badge-booked { background-color: #e8f5e9; color: #388e3c; }
+    .badge-lost { background-color: #ffebee; color: #c62828; }
+</style>

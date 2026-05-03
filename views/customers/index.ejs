@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Customer Directory</h2>
+        <div class="card-actions" style="display: flex; gap: 10px;">
+            <form action="/customers" method="GET" style="display: flex; gap: 5px;">
+                <input type="text" name="search" value="<%= search %>" placeholder="Search name, code..." class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                <select name="type" class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">All Types</option>
+                    <option value="Individual" <%= type === 'Individual' ? 'selected' : '' %>>Individual</option>
+                    <option value="Corporate" <%= type === 'Corporate' ? 'selected' : '' %>>Corporate</option>
+                    <option value="Agent" <%= type === 'Agent' ? 'selected' : '' %>>Agent</option>
+                </select>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+            </form>
+            <a href="/customers/add" class="btn btn-success"><i class="fas fa-plus"></i> Add Customer</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (customers.length > 0) { %>
+                    <% customers.forEach(cust => { %>
+                        <tr>
+                            <td><strong><%= cust.customer_code %></strong></td>
+                            <td>
+                                <%= cust.salutation %> <%= cust.first_name %> <%= cust.last_name %>
+                                <% if (cust.company_name) { %>
+                                    <div style="font-size: 0.75rem; color: #666;"><%= cust.company_name %></div>
+                                <% } %>
+                            </td>
+                            <td><span class="badge badge-info"><%= cust.customer_type %></span></td>
+                            <td>
+                                <div><i class="fas fa-mobile-alt"></i> <%= cust.mobile %></div>
+                                <% if (cust.whatsapp) { %>
+                                    <div style="font-size: 0.75rem; color: var(--success-color);"><i class="fab fa-whatsapp"></i> <%= cust.whatsapp %></div>
+                                <% } %>
+                            </td>
+                            <td><%= cust.email %></td>
+                            <td>
+                                <a href="/customers/view/<%= cust.id %>" title="View Profile" style="color: var(--primary-color);"><i class="fas fa-user-circle"></i></a>
+                                <a href="/customers/edit/<%= cust.id %>" title="Edit" style="color: var(--warning-color); margin-left: 10px;"><i class="fas fa-edit"></i></a>
+                                <a href="/customers/delete/<%= cust.id %>" title="Delete" style="color: var(--danger-color); margin-left: 10px;" onclick="return confirm('Delete this customer?')"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #999;">No customers found. Click "Add Customer" to get started.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

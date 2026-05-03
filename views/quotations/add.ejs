@@ -1,0 +1,153 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Generate Quotation</h2>
+        <a href="/quotations" class="btn btn-outline">Back to List</a>
+    </div>
+    <form action="/quotations/add" method="POST" id="quotationForm">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+            <div class="form-group">
+                <label>Quotation Number</label>
+                <input type="text" name="quot_no" value="<%= quot_no %>" readonly class="form-control" style="background: #eee; width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Select Customer</label>
+                <select name="customer_id" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+                    <option value="">-- Select Customer --</option>
+                    <% customers.forEach(cust => { %>
+                        <option value="<%= cust.id %>" <%= selected_customer_id == cust.id ? 'selected' : '' %>>
+                            <%= cust.first_name %> <%= cust.last_name %> (<%= cust.customer_code %>)
+                        </option>
+                    <% }) %>
+                </select>
+                <input type="hidden" name="lead_id" value="<%= lead ? lead.id : '' %>">
+            </div>
+            <div class="form-group">
+                <label>Quotation Date</label>
+                <input type="date" name="quot_date" value="<%= new Date().toISOString().split('T')[0] %>" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group">
+                <label>Valid Till</label>
+                <input type="date" name="valid_till" class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Terms & Conditions</label>
+                <input type="text" name="terms_conditions" value="Subject to availability at time of booking." class="form-control" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+            </div>
+        </div>
+
+        <div class="card" style="background: #fdfdfd; border: 1px dashed var(--border-color);">
+            <div class="card-header">
+                <h3>Services / Line Items</h3>
+                <button type="button" class="btn btn-sm btn-primary" id="addItemBtn"><i class="fas fa-plus"></i> Add Item</button>
+            </div>
+            <div class="table-responsive">
+                <table id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Type</th>
+                            <th style="width: 30%;">Description</th>
+                            <th style="width: 15%;">Supplier</th>
+                            <th style="width: 10%;">Cost</th>
+                            <th style="width: 10%;">Sell</th>
+                            <th style="width: 5%;">Qty</th>
+                            <th style="width: 10%;">Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                        <tr class="item-row">
+                            <td>
+                                <select name="item_type" class="form-control" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);">
+                                    <option value="Air">Air</option>
+                                    <option value="Hotel" <%= lead?.lead_type === 'Hotel' ? 'selected' : '' %>>Hotel</option>
+                                    <option value="Tour" <%= lead?.lead_type === 'Tour' ? 'selected' : '' %>>Tour</option>
+                                    <option value="Visa" <%= lead?.lead_type === 'Visa' ? 'selected' : '' %>>Visa</option>
+                                    <option value="Transport" <%= lead?.lead_type === 'Cab' ? 'selected' : '' %>>Transport</option>
+                                    <option value="Misc">Misc</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="item_desc" value="<%= lead ? lead.destination + ' Requirement' : '' %>" required class="form-control" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);">
+                            </td>
+                            <td>
+                                <select name="supplier_id" class="form-control" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);">
+                                    <option value="">- Select -</option>
+                                    <% suppliers.forEach(sup => { %>
+                                        <option value="<%= sup.id %>"><%= sup.name %></option>
+                                    <% }) %>
+                                </select>
+                            </td>
+                            <td><input type="number" name="cost_price" value="0" class="form-control cost-input" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);"></td>
+                            <td><input type="number" name="sell_price" value="<%= lead?.budget || 0 %>" class="form-control sell-input" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);"></td>
+                            <td><input type="number" name="qty" value="1" class="form-control qty-input" style="width: 100%; padding: 5px; border: 1px solid var(--border-color);"></td>
+                            <td class="item-total">₹0</td>
+                            <td><button type="button" class="btn btn-sm btn-danger remove-item"><i class="fas fa-times"></i></button></td>
+                            <input type="hidden" name="tax_pct" value="0">
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6" style="text-align: right; font-weight: bold;">Grand Total:</td>
+                            <td id="grandTotal" style="font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">₹0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right;">
+            <button type="submit" class="btn btn-success" style="padding: 12px 40px; font-size: 1.1rem;">
+                <i class="fas fa-check-circle"></i> Generate Quotation
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const itemsBody = document.getElementById('itemsBody');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const grandTotalEl = document.getElementById('grandTotal');
+
+        function calculateTotals() {
+            let grandTotal = 0;
+            document.querySelectorAll('.item-row').forEach(row => {
+                const sell = parseFloat(row.querySelector('.sell-input').value) || 0;
+                const qty = parseInt(row.querySelector('.qty-input').value) || 0;
+                const total = sell * qty;
+                row.querySelector('.item-total').innerText = '₹' + total.toLocaleString('en-IN');
+                grandTotal += total;
+            });
+            grandTotalEl.innerText = '₹' + grandTotal.toLocaleString('en-IN');
+        }
+
+        addItemBtn.addEventListener('click', () => {
+            const firstRow = document.querySelector('.item-row');
+            const newRow = firstRow.cloneNode(true);
+            newRow.querySelectorAll('input').forEach(input => {
+                if(input.name !== 'tax_pct') input.value = input.name === 'qty' ? '1' : '0';
+            });
+            newRow.querySelector('.item-total').innerText = '₹0';
+            itemsBody.appendChild(newRow);
+            calculateTotals();
+        });
+
+        itemsBody.addEventListener('click', (e) => {
+            if (e.target.closest('.remove-item')) {
+                if (document.querySelectorAll('.item-row').length > 1) {
+                    e.target.closest('.item-row').remove();
+                    calculateTotals();
+                }
+            }
+        });
+
+        itemsBody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('sell-input') || e.target.classList.contains('qty-input')) {
+                calculateTotals();
+            }
+        });
+
+        calculateTotals();
+    });
+</script>

@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Quotations</h2>
+        <a href="/quotations/add" class="btn btn-success"><i class="fas fa-plus"></i> New Quotation</a>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>QT #</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Lead #</th>
+                    <th>Total Value</th>
+                    <th>Profit</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (quotations.length > 0) { %>
+                    <% quotations.forEach(q => { %>
+                        <tr>
+                            <td><strong><%= q.quot_no %></strong></td>
+                            <td><%= new Date(q.quot_date).toLocaleDateString('en-GB') %></td>
+                            <td><%= q.first_name %> <%= q.last_name %></td>
+                            <td><%= q.lead_no || 'Manual' %></td>
+                            <td>₹<%= q.total_sell.toLocaleString('en-IN') %></td>
+                            <td style="color: var(--success-color); font-weight: 600;">₹<%= q.total_profit.toLocaleString('en-IN') %></td>
+                            <td><span class="badge badge-info"><%= q.status %></span></td>
+                            <td>
+                                <a href="/quotations/view/<%= q.id %>" title="View"><i class="fas fa-eye"></i></a>
+                                <a href="/quotations/print/<%= q.id %>" title="Print PDF" style="margin-left: 10px; color: var(--danger-color);"><i class="fas fa-file-pdf"></i></a>
+                                <a href="/invoices/convert-from-quot/<%= q.id %>" title="Convert to Invoice" style="margin-left: 10px; color: var(--primary-color);"><i class="fas fa-file-invoice-dollar"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px; color: #999;">No quotations found. Start by creating a quote for your leads!</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

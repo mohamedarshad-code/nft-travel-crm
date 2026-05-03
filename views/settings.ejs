@@ -1,0 +1,82 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Agency Profile</h2>
+    </div>
+    <form action="/settings/agency" method="POST" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="form-group">
+            <label>Agency Name</label>
+            <input type="text" name="agency_name" class="form-control" value="<%= settings.agency_name || agencyName %>" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" class="form-control" value="<%= settings.email || '' %>" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" class="form-control" value="<%= settings.phone || '' %>" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+        </div>
+        <div class="form-group">
+            <label>GST Number</label>
+            <input type="text" name="gst_no" class="form-control" value="<%= settings.gst_no || '' %>" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+            <label>Address</label>
+            <textarea name="address" class="form-control" rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;"><%= settings.address || '' %></textarea>
+        </div>
+        <div style="grid-column: span 2; text-align: right;">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <div class="card-header">
+        <h2>User Management</h2>
+        <button class="btn btn-success" onclick="alert('Add User Modal coming soon')">Add New User</button>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(user => { %>
+                    <tr>
+                        <td><%= user.username %></td>
+                        <td><%= user.full_name %></td>
+                        <td><span class="badge badge-info"><%= user.role.toUpperCase() %></span></td>
+                        <td>
+                            <span class="badge <%= user.is_active ? 'badge-success' : 'badge-danger' %>">
+                                <%= user.is_active ? 'Active' : 'Inactive' %>
+                            </span>
+                        </td>
+                        <td>
+                            <a href="#" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="#" title="Permissions" style="margin-left: 10px;"><i class="fas fa-key"></i></a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <div class="card-header">
+        <h2>Backup & Maintenance</h2>
+    </div>
+    <div style="display: flex; gap: 20px;">
+        <button class="btn btn-warning" onclick="window.location='/settings/backup'">
+            <i class="fas fa-download"></i> Download Database Backup
+        </button>
+        <button class="btn btn-danger" onclick="confirm('Are you sure you want to optimize the database?')">
+            <i class="fas fa-sync"></i> Optimize Database
+        </button>
+    </div>
+</div>
